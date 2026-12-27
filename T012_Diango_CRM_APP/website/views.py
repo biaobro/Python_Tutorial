@@ -36,12 +36,12 @@ def register_user(request):
         if form.is_valid():
             form.save()
             # auth and log in
-            username = form.cleaned_data['user_name']
+            username = form.cleaned_data['username']
             password = form.cleaned_data['password1']
             user = authenticate(username=username, password=password)
             login(request, user)
             messages.success(request, "You Have Successfully Registered !")
-            return redirect('home ')
+            return redirect('home')
     else:
         form = SignUpForm()
         return render(request, 'register.html', {'form':form})
